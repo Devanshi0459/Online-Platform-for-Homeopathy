@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    
+<!-- Mirrored from templates.hibootstrap.com/medizo/default/services-1.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 16 Dec 2024 07:49:48 GMT -->
+<head>
+        <!-- Required Meta Tags -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- Links of CSS Files -->
+        <link rel="stylesheet" href="static/assets/css/bootstrap.min.css">
+        <link rel="stylesheet" href="static/assets/css/animate.min.css">
+        <link rel="stylesheet" href="static/assets/fonts/flaticon.css">
+        <link rel="stylesheet" href="static/assets/css/boxicons.min.css">
+        <link rel="stylesheet" href="static/assets/css/magnific-popup.min.css">
+        <link rel="stylesheet" href="static/assets/css/owl.carousel.min.css">
+        <link rel="stylesheet" href="static/assets/css/owl.theme.default.min.css">
+        <link rel="stylesheet" href="static/assets/css/nice-select.min.css">
+        <link rel="stylesheet" href="static/assets/css/meanmenu.css">
+        <link rel="stylesheet" href="static/assets/css/style.css">
+        <link rel="stylesheet" href="static/assets/css/responsive.css">
+        <link rel="stylesheet" href="static/assets/css/theme-dark.css">
+
+        <title>Online Platform For Homeopathy</title>
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="static/assets/img/2logo.jpg">
+    </head>
+    <body>
+         {% include "nav.html" %}
+
+        <!-- Inner Banner -->
+        <div class="inner-banner inner-bg7">
+            <div class="container">
+                <div class="inner-title">
+                    <h3> Services  </h3>
+                    <ul>
+                        <li>
+                            <a href="index">Home</a>
+                        </li>
+                        <li> Services  </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="inner-banner-shape">
+<!--                <div class="shape1">-->
+<!--                    <img src="static/assets/img/inner-banner/inner-banner-shape1.png" alt="Images">-->
+<!--                </div>-->
+<!--                <div class="shape2">-->
+<!--                    <img src="static/assets/img/inner-banner/inner-banner-shape2.png" alt="Images">-->
+<!--                </div>-->
+            </div>
+        </div>
+        <!-- Inner Banner End -->
+
+        <!-- Service Area -->
+        <section class="service-area pt-100 pb-70">
+            <div class="container">
+                <div class="section-title text-center">
+                    <h2>Services That We Provide</h2>
+                    <div class="section-icon">
+                        <div class="icon">
+                            <i class="flaticon-dna"></i>
+                        </div>
+                    </div>
+                    <p>
+                        We provide excellent services for your ultimate good health. Here some of the services are included
+                        for your better understand that we are always at your side.
+                    </p>
+                </div>
+                <div class="row pt-45" style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+            {% for i in data %}
+            <div class="col-lg-4 col-md-6" style="flex: 0 0 30%; max-width: 30%; margin-bottom: 20px;">
+                <div class="service-card" style="height: 350px; width: 100%; position: relative; overflow: hidden;">
+                    <a href="/servicedetails/{{ i.id }}" style="flex-shrink: 0;">
+                        <img src="/media/{{ i.img }}" alt="Images" style="width: 100%; height: 100%; object-fit: cover;">
+                            </a>
+                    <div class="service-content" style="position: absolute; bottom: 15px; left: 15px; right: 15px; text-align: center; color: white; background: rgba(0, 0, 0, 0.5); padding: 10px; border-radius: 5px;">
+                        <h3 style="margin: 0; font-size: 17px;"><a href="/servicedetails/{{ i.id }}" style="text-decoration: none; color: white;">{{ i.name }}</a></h3>
+                        <div class="content">
+                            <span><a href="/servicedetails/{{ i.id }}"><i class="flaticon-view"></i></a></span>
+                            <p style="margin: 0; color: white;">{{ i.desc }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+                    <div class="col-lg-12 col-md-12">
+        <div class="pagination-area">
+            {% if data.has_previous %}
+                <a href="?page={{ data.previous_page_number }}" class="prev page-numbers">
+                    <i class="bx bx-chevron-left"></i>
+                </a>
+            {% endif %}
+
+            {% for num in data.paginator.page_range %}
+                {% if data.number == num %}
+                    <span class="page-numbers current" aria-current="page">{{ num }}</span>
+                {% else %}
+                    <a href="?page={{ num }}" class="page-numbers">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if data.has_next %}
+                <a href="?page={{ data.next_page_number }}" class="next page-numbers">
+                    <i class="bx bx-chevron-right"></i>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+        <!-- Service Area End -->
+
+        <!-- Appointment Area -->
+<!--        <div class="appointment-area appointment-bg pt-100 pb-70">-->
+<!--            <div class="container">-->
+<!--                <div class="row">-->
+<!--                    <div class="col-lg-6 col-xxl-7">-->
+<!--                        <div class="appointment-from">-->
+<!--                            <h2>Get Your Appointment</h2>-->
+<!--                            <p>Online Easily During This Corona Pandemic</p>-->
+<!--                            <form>-->
+<!--                                <div class="row">-->
+<!--                                    <div class="col-lg-12 col-sm-12">-->
+<!--                                        <div class="form-group">-->
+<!--                                            <select class="form-control">-->
+<!--                                                <option value="">Select Departments</option>-->
+<!--                                                <option value="">Dental Care</option>-->
+<!--                                                <option value="">Cardiology</option>-->
+<!--                                                <option value="">Neurology</option>-->
+<!--                                                <option value="">Orthopedics</option>-->
+<!--                                                <option value="">Medicine</option>-->
+<!--                                            </select>	-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+
+<!--                                    <div class="col-lg-12 col-sm-12">-->
+<!--                                        <div class="form-group">-->
+<!--                                            <select class="form-control">-->
+<!--                                                <option value="">Select Doctor</option>-->
+<!--                                                <option value="">Dr. James Adult</option>-->
+<!--                                                <option value="">Dr. James Alison</option>-->
+<!--                                                <option value="">Dr. Peter Adlock</option>-->
+<!--                                                <option value="">Dr. Jelin Alis</option>-->
+<!--                                                <option value="">Dr. Josh Taylor</option>-->
+<!--                                                <option value="">Dr. Steven Smith</option>-->
+<!--                                            </select>	-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                    -->
+<!--                                    <div class="col-lg-12 col-sm-12">-->
+<!--                                        <div class="form-group">-->
+<!--                                            <select class="form-control">-->
+<!--                                                <option value="">Select Specialist</option>-->
+<!--                                                <option value="">Cardiologists</option>-->
+<!--                                                <option value="">Dermatologists</option>-->
+<!--                                                <option value="">Endocrinologists</option>-->
+<!--                                                <option value="">Gastroenterologists</option>-->
+<!--                                                <option value="">Allergists</option>-->
+<!--                                                <option value="">Immunologists</option>-->
+<!--                                            </select>	-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+
+<!--                                    <div class="col-lg-6 col-sm-6">-->
+<!--                                        <div class="form-group">-->
+<!--                                            <input type="text" name="name" class="form-control" required data-error="Please enter your name" placeholder="Name">-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--    -->
+<!--                                    <div class="col-lg-6 col-sm-6">-->
+<!--                                        <div class="form-group">-->
+<!--                                            <input type="email" name="email" class="form-control" required data-error="Please enter your email" placeholder="Email">-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--    -->
+<!--&lt;!&ndash;                                    <div class="col-lg-12 col-sm-12">&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <div class="form-group">&ndash;&gt;-->
+<!--&lt;!&ndash;                                            <div class="input-group date" id="datetimepicker">&ndash;&gt;-->
+<!--&lt;!&ndash;                                                <input type="text" class="form-control" placeholder="Select Time">&ndash;&gt;-->
+<!--&lt;!&ndash;                                                <span class="input-group-addon"></span>&ndash;&gt;-->
+<!--&lt;!&ndash;                                            </div>	&ndash;&gt;-->
+<!--&lt;!&ndash;                                        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </div>&ndash;&gt;-->
+<!--    -->
+<!--                                    <div class="col-lg-12 col-md-12">-->
+<!--                                        <button type="submit" class="default-btn">-->
+<!--                                            Book An Appointment-->
+<!--                                        </button>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </form>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div class="col-lg-6 col-xxl-5">-->
+<!--                        <div class="appointment-img">-->
+<!--                            <img src="static/assets/img/appointment/appointment-img3.png" alt="Images">-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="appointment-shape">-->
+<!--                <img src="static/assets/img/appointment/appointment-shape.png" alt="Images">-->
+<!--            </div>-->
+<!--        </div>-->
+        <!-- Appointment Area End -->
+
+        <!-- Banner Bottom Three -->
+<!--        <div class="banner-bottom-three pt-100 pb-70">-->
+<!--            <div class="container">-->
+<!--                <div class="row">-->
+<!--                    <div class="col-lg-4 col-sm-6">-->
+<!--                        <div class="banner-bottom-item">-->
+<!--                            <i class='flaticon-first-aid-kit'></i>-->
+<!--                            <h3>Consultation</h3>-->
+<!--                            <p>Lorem ipsum dolor sit amet, con setetur sadipscing elitr, sed.</p>-->
+<!--                            <div class="circle"></div>-->
+<!--                            <div class="line"></div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div class="col-lg-4 col-sm-6">-->
+<!--                        <div class="banner-bottom-item">-->
+<!--                            <i class='flaticon-fast-delivery'></i>-->
+<!--                            <h3>Fast Shipping</h3>-->
+<!--                            <p>Lorem ipsum dolor sit amet, con setetur sadipscing elitr, sed.</p>-->
+<!--                            <div class="circle"></div>-->
+<!--                            <div class="line"></div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div class="col-lg-4 col-sm-6 offset-lg-0 offset-sm-3">-->
+<!--                        <div class="banner-bottom-item">-->
+<!--                            <i class='flaticon-laptop'></i>-->
+<!--                            <h3>Online Shop</h3>-->
+<!--                            <p>Lorem ipsum dolor sit amet, con setetur sadipscing elitr, sed.</p>-->
+<!--                            <div class="circle"></div>-->
+<!--                            <div class="line"></div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+        <!-- Banner Bottom Three End -->
+
+        <!-- Case Study Area -->
+<!--        <div class="case-study-area pt-100 pb-70">-->
+<!--            <div class="container">-->
+<!--                <div class="section-title text-center">-->
+<!--                    <h2>Some Of Our Case Study</h2>-->
+<!--                    <div class="section-icon">-->
+<!--                        <div class="icon">-->
+<!--                            <i class="flaticon-dna"></i>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="row pt-45">-->
+<!--                    <div class="col-lg-4 col-md-6">-->
+<!--                        <div class="col-lg-4 col-md-6">-->
+<!--                        <div class="case-study-card">-->
+<!--                            <a href="case-details">-->
+<!--                                <img src="static/assets/img/case-study/case-study-1.jpg" alt="Images">-->
+<!--                            </a>-->
+<!--                            <div class="content">-->
+<!--                                <h3><a href="case-details">Cancer Surviver</a></h3>-->
+<!--                                <p>We provide  wide range of medical counselling by the professional doctor & therapist. </p>-->
+<!--                                <a href="case-details" class="read-more-btn">-->
+<!--                                    Read More-->
+<!--                                    <i class="flaticon-right-arrow"></i>-->
+<!--                                </a>  -->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    </div>-->
+
+<!--                    <div class="col-lg-4 col-md-6">-->
+<!--                        <div class="case-study-card">-->
+<!--                            <a href="case-details">-->
+<!--                                <img src="static/assets/img/case-study/case-study-2.jpg" alt="Images">-->
+<!--                            </a>-->
+<!--                            <div class="content">-->
+<!--                                <h3><a href="case-details">Medical Surviver</a></h3>-->
+<!--                                <p>We provide  wide range of medical counselling by the professional doctor & therapist. </p>-->
+<!--                                <a href="case-details" class="read-more-btn">-->
+<!--                                    Read More-->
+<!--                                    <i class="flaticon-right-arrow"></i>-->
+<!--                                </a>  -->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div class="col-lg-4 col-md-6">-->
+<!--                        <div class="case-study-card">-->
+<!--                            <a href="case-details">-->
+<!--                                <img src=static"/assets/img/case-study/case-study-3.jpg" alt="Images">-->
+<!--                            </a>-->
+<!--                            <div class="content">-->
+<!--                                <h3><a href="case-details">Surgical Operation</a></h3>-->
+<!--                                <p>We provide  wide range of medical counselling by the professional doctor & therapist. </p>-->
+<!--                                <a href="case-details" class="read-more-btn">-->
+<!--                                    Read More-->
+<!--                                    <i class="flaticon-right-arrow"></i>-->
+<!--                                </a>  -->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div class="col-lg-4 col-md-6">-->
+<!--                        <div class="case-study-card">-->
+<!--                            <a href="case-details">-->
+<!--                                <img src="static/assets/img/case-study/case-study-4.jpg" alt="Images">-->
+<!--                            </a>-->
+<!--                            <div class="content">-->
+<!--                                <h3><a href="case-details">Medical Treatment</a></h3>-->
+<!--                                <p>We provide  wide range of medical counselling by the professional doctor & therapist. </p>-->
+<!--                                <a href="case-details" class="read-more-btn">-->
+<!--                                    Read More-->
+<!--                                    <i class="flaticon-right-arrow"></i>-->
+<!--                                </a>  -->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div class="col-lg-4 col-md-6">-->
+<!--                        <div class="case-study-card">-->
+<!--                            <a href="case-details">-->
+<!--                                <img src="static/assets/img/case-study/case-study-5.jpg" alt="Images">-->
+<!--                            </a>-->
+<!--                            <div class="content">-->
+<!--                                <h3><a href="case-details">Heart Surgery</a></h3>-->
+<!--                                <p>We provide  wide range of medical counselling by the professional doctor & therapist. </p>-->
+<!--                                <a href="case-details" class="read-more-btn">-->
+<!--                                    Read More-->
+<!--                                    <i class="flaticon-right-arrow"></i>-->
+<!--                                </a>  -->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div class="col-lg-4 col-md-6">-->
+<!--                        <div class="case-study-card">-->
+<!--                            <a href="case-details">-->
+<!--                                <img src="static/assets/img/case-study/case-study-6.jpg" alt="Images">-->
+<!--                            </a>-->
+<!--                            <div class="content">-->
+<!--                                <h3><a href="case-details">Teeth Whitening</a></h3>-->
+<!--                                <p>We provide  wide range of medical counselling by the professional doctor & therapist. </p>-->
+<!--                                <a href="case-details" class="read-more-btn">-->
+<!--                                    Read More-->
+<!--                                    <i class="flaticon-right-arrow"></i>-->
+<!--                                </a>  -->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div class="col-lg-12">-->
+<!--                        <div class="case-study-more">-->
+<!--                            <a href="case-study" class="default-btn-two">-->
+<!--                                Explore More-->
+<!--                            </a>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+        <!-- Case Study Area End -->
+
+        <!-- Footer Area -->
+        <footer class="footer-area pt-100 pb-70">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-widget">
+                             <div class="footer-logo">
+                                <a href="index">
+                                    <img src="static/assets/img/1logo.jpg" class="footer-logo1" alt="Images" style="width:150px; height:auto;">
+                                    <img src="static/assets/img/1logo.jpg" class="footer-logo2" alt="Images">
+                                </a>
+                            </div>
+                            <p>🌿 Natural Healing with
+                                <br>Homeopathy 🌿</p>
+                             <p>Safe, effective, and personalized treatments for a healthier you. Restore balance naturally! ✨💚</p>
+                            <ul class="social-link">
+                                <li>
+                                    <a href="https://www.facebook.com/" target="_blank"><i class='bx bxl-facebook'></i></a>
+                                </li> 
+                                <li>
+                                    <a href="https://www.twitter.com/" target="_blank"><i class='bx bxl-twitter'></i></a>
+                                </li> 
+                                <li>
+                                    <a href="https://www.instagram.com/" target="_blank"><i class='bx bxl-instagram'></i></a>
+                                </li> 
+                                <li>
+                                    <a href="https://www.pinterest.com/" target="_blank"><i class='bx bxl-pinterest-alt'></i></a>
+                                </li> 
+                                <li>
+                                    <a href="https://www.youtube.com/" target="_blank"><i class='bx bxl-youtube'></i></a>
+                                </li> 
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <div class="footer-widget">
+                            <h3>Important Link</h3>
+                            <ul class="footer-list">
+                                <li>
+                                    <a href="about" target="_blank">
+                                        <i class='bx bxs-chevron-right'></i>
+                                        About Us
+                                    </a>
+                                </li> 
+                                <li>
+                                    <a href="departments" target="_blank">
+                                        <i class='bx bxs-chevron-right'></i>
+                                        Departments
+                                    </a>
+                                </li> 
+                                <li>
+                                    <a href="services-1" target="_blank">
+                                        <i class='bx bxs-chevron-right'></i>
+                                        Services
+                                    </a>
+                                </li> 
+                                <li>
+                                    <a href="doctors" target="_blank">
+                                        <i class='bx bxs-chevron-right'></i>
+                                        Doctors
+                                    </a>
+                                </li> 
+                                <li>
+<!--                                    <a href="case-study" target="_blank">-->
+<!--                                        <i class='bx bxs-chevron-right'></i>-->
+<!--                                        Case Study-->
+<!--                                    </a>-->
+                                </li>
+                                <li>
+<!--                                    <a href="testimonials" target="_blank">-->
+<!--                                        <i class='bx bxs-chevron-right'></i>-->
+<!--                                        Testimonials-->
+<!--                                    </a>-->
+                                </li>  
+                                <li>
+                                    <a href="contact" target="_blank">
+                                        <i class='bx bxs-chevron-right'></i>
+                                        Contact Us
+                                    </a>
+                                </li> 
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="footer-widget">
+                            <h3>Open Hours</h3>
+                            <ul class="open-hours-list">
+                                <li>
+                                    Monday
+                                    <span>8:00 am - 9:30 pm</span>
+                                </li> 
+                                <li>
+                                    Tuesday
+                                    <span>8:00 am - 9:30 pm</span>
+                                </li> 
+                                <li>
+                                    Wednesday
+                                    <span>8:00 am - 9:30 pm</span>
+                                </li> 
+                                <li>
+                                    Thursday
+                                    <span>8:00 am - 9:30 pm</span>
+                                </li> 
+                                <li>
+                                    Friday
+                                    <span>8:00 am - 9:30 pm</span>
+                                </li> 
+                                <li>
+                                    Saturday
+                                    <span>8:00 am - 9:30 pm</span>
+                                </li> 
+                                <li>
+                                    Sunday
+                                    <span>8:00 am - 9:30 pm</span>
+                                </li> 
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-widget ps-3">
+                            <h3>Contact Info</h3>
+                            <p>🌿 Get in Touch for Expert Homeopathic Care 🌿</p>
+                            <ul class="footer-contact-list">
+                                <li>
+                                    <i class='flaticon-pin'></i>
+                                    <div class="content">
+                                         22, Crystal Plaza, Opposite Juhu Beach, Vile Parle West, Mumbai - 400049, Maharashtra, India.
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class='flaticon-phone-call'></i>
+                                    <div class="content">
+                                        <a href="tel:0015481592491">(+91) 9988776655</a>
+                                        <a href="tel:0015481592492">(+91) 9887456123</a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class='bx bxs-envelope'></i>
+                                    <div class="content">
+                                        <a href="https://templates.hibootstrap.com/cdn-cgi/l/email-protection#a5cdc0c9c9cae5c8c0c1ccdfca8bc6cac8"><span class="__cf_email__" data-cfemail="660e030a0a09260b03020f1c094805090b">[email&#160;protected]</span></a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- Footer Area End -->
+
+        <!-- Copy-Right Area -->
+<!--        <div class="copy-right-area">-->
+<!--            <div class="container">-->
+<!--                <div class="copy-right-text text-center">-->
+<!--                    <p>-->
+<!--                        Copyright ©<script data-cfasync="false" src="../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>document.write(new Date().getFullYear())</script> Medizo. All Rights Reserved by -->
+<!--                        <a href="https://hibootstrap.com/" target="_blank">HiBootstrap</a> -->
+<!--                    </p>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+        <!-- Copy-Right Area End -->
+
+        <!-- Color Switch Button -->
+<!--        <div class="switch-box">-->
+<!--            <label id="switch" class="switch">-->
+<!--                <input type="checkbox" onchange="toggleTheme()" id="slider">-->
+<!--                <span class="slider round"></span>-->
+<!--            </label>-->
+<!--        </div>-->
+        <!-- Color Switch Button End -->
+
+        <!-- Links of JS Files -->
+        <script src="static/assets/js/jquery.min.js"></script>
+        <script src="static/assets/js/bootstrap.bundle.min.js"></script>
+        <script src="static/assets/js/jquery.magnific-popup.min.js"></script>
+        <script src="static/assets/js/owl.carousel.min.js"></script>
+        <script src="static/assets/js/jquery.nice-select.min.js"></script>
+        <script src="static/assets/js/wow.min.js"></script>
+        <script src="static/assets/js/meanmenu.js"></script>
+        <script src="static/assets/js/bootstrap-datepicker.min.js"></script>
+        <script src="static/assets/js/jquery.ajaxchimp.min.js"></script>
+        <script src="static/assets/js/form-validator.min.js"></script>
+        <script src="static/assets/js/contact-form-script.js"></script>
+        <script src="static/assets/js/custom.js"></script>
+    </body>
+
+<!-- Mirrored from templates.hibootstrap.com/medizo/default/services-1.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 16 Dec 2024 07:49:49 GMT -->
+</html>
